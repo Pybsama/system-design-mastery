@@ -33,8 +33,8 @@ BASE = len(ALPHABET)  # 62
 
 
 def encode_base62(number: int) -> str:
-    if number < 0:
-        raise ValueError(f"number must be >= 0, got {number}")
+    if not isinstance(number, int) or isinstance(number, bool) or number < 0:  # bool subclasses int
+        raise ValueError(f"number must be a whole number >= 0, got {number!r}")
     if number == 0:
         return ALPHABET[0]
     digits = []
@@ -75,8 +75,8 @@ class RandomCodes:
     """A random fixed-length code. Unguessable, but two links could get the same code."""
 
     def __init__(self, length: int, rng: random.Random) -> None:
-        if length < 1:
-            raise ValueError(f"length must be >= 1, got {length}")
+        if not isinstance(length, int) or isinstance(length, bool) or length < 1:
+            raise ValueError(f"length must be a whole number >= 1, got {length!r}")
         self.length = length
         self._rng = rng  # injected, so tests and the demo are repeatable
         self.collisions = 0
